@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard — RoadMaster CDL Training</title>
+    <meta name="description" content="RoadMaster CDL Student Dashboard: Track training progress, view schedules, access course materials, and manage your CDL training journey.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>(function(){try{if(localStorage.getItem('cdl-dark')==='1'){document.documentElement.classList.add('dark')}if(localStorage.getItem('cdl-rtl')==='1'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();</script>
+    <style>.dark input[type="date"] { color-scheme: dark; }</style>
+</head>
+<body>
+
+<div class="dash-layout">
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="dash-sidebar-overlay" id="dashSidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="dash-sidebar" id="dashSidebar">
+        <div class="dash-sidebar-header">
+            <a href="index.html" class="nav-logo" aria-label="RoadMaster CDL Home">
+                <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rmLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="45%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="rmGlassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <!-- Base Squircle Badge -->
+  <rect width="100" height="100" rx="22" fill="url(#rmLogoGrad)"/>
+  <rect x="1.5" y="1.5" width="97" height="97" rx="20.5" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.3"/>
+
+  <!-- DOT Roof Clearance Lights (Class 8 Signature) -->
+  <circle cx="38" cy="16.5" r="2.2" fill="#FEF08A"/>
+  <circle cx="44" cy="15.5" r="2.2" fill="#FEF08A"/>
+  <circle cx="50" cy="15" r="2.5" fill="#FEF08A"/>
+  <circle cx="56" cy="15.5" r="2.2" fill="#FEF08A"/>
+  <circle cx="62" cy="16.5" r="2.2" fill="#FEF08A"/>
+
+  <!-- Aerodynamic Cab Roof Fairing -->
+  <path d="M31 23 C40 19 60 19 69 23 L73 31 L27 31 Z" fill="#FFFFFF"/>
+
+  <!-- Windshield with Sunvisor Cap -->
+  <path d="M28 33 L72 33 L68 47 C58 48 42 48 32 47 Z" fill="url(#rmGlassGrad)"/>
+  <!-- Specular Reflection on Windshield -->
+  <path d="M33 35 L40 35 L35 45 L30 45 Z" fill="#FFFFFF" fill-opacity="0.35"/>
+
+  <!-- Truck Hood & Cab Body -->
+  <path d="M23 49 L77 49 L75 74 C75 76 73 78 71 78 L29 78 C27 78 25 76 25 74 Z" fill="#FFFFFF"/>
+
+  <!-- Heavy Duty Commercial Grille -->
+  <rect x="35" y="51" width="30" height="23" rx="3.5" fill="#0F172A"/>
+  <path d="M39 55 H61 M39 60 H61 M39 65 H61 M41 70 H59" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Dual Safety Projector Headlights -->
+  <rect x="26.5" y="55" width="6" height="12" rx="2" fill="#FEF08A"/>
+  <rect x="67.5" y="55" width="6" height="12" rx="2" fill="#FEF08A"/>
+
+  <!-- Heavy Duty Bumper -->
+  <path d="M19 76 L81 76 L78 84 C78 86 76 87.5 74 87.5 L26 87.5 C24 87.5 22 86 22 84 Z" fill="#E2E8F0"/>
+  <rect x="37" y="79" width="26" height="4.5" rx="2" fill="#0F172A"/>
+</svg>
+                <div class="nav-logo-text">
+                    <span class="brand-top">CDL Training</span>
+                    <span class="brand-bottom">RoadMaster</span>
+                </div>
+            </a>
+        </div>
+
+        <nav class="dash-sidebar-nav">
+            <div class="dash-nav-label">Main</div>
+            <button class="dash-nav-item active" data-tab="overview"><i class="fas fa-chart-pie"></i> Overview</button>
+            <button class="dash-nav-item" data-tab="training"><i class="fas fa-road"></i> Training Hours</button>
+            <button class="dash-nav-item" data-tab="schedule"><i class="fas fa-calendar-days"></i> Schedule & Tests</button>
+            <button class="dash-nav-item" data-tab="materials"><i class="fas fa-book-open"></i> Course Materials</button>
+
+            <div class="dash-nav-label">Account</div>
+            <button class="dash-nav-item" data-tab="payments"><i class="fas fa-credit-card"></i> Payments</button>
+            <button class="dash-nav-item" data-tab="settings"><i class="fas fa-gear"></i> Settings</button>
+        </nav>
+
+        <div class="dash-sidebar-footer">
+            <button type="button" class="dash-nav-item dash-logout-btn" onclick="openLogoutModal()" aria-haspopup="dialog" aria-controls="logoutModal"><i class="fas fa-right-from-bracket"></i> Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="dash-main">
+        <!-- Header -->
+        <header class="dash-header">
+            <div class="dash-header-left">
+                <button class="dash-mobile-toggle" id="dashMobileToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="dash-header-title" id="dashHeaderTitle"><span class="dash-title-prefix">Dashboard </span>Overview</h1>
+            </div>
+            <div class="dash-header-right">
+                <button class="nav-icon-btn" id="rtlToggleNav" onclick="toggleDir()" aria-label="Toggle RTL" title="Toggle RTL">
+                    <span class="dir-indicator" style="font-size:0.65rem;font-weight:700;">LTR</span>
+                </button>
+                <button class="nav-icon-btn" id="darkToggleNav" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div style="position:relative;">
+                    <button class="dash-notif-btn" id="notifBtn" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="dash-notif-dot"></span>
+                    </button>
+                    <div class="dash-notif-dropdown" id="notifDropdown">
+                        <div class="dash-notif-header">
+                            <h4>Notifications</h4>
+                            <button style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.75rem;" onclick="document.getElementById('notifDropdown').classList.remove('open')">Clear all</button>
+                        </div>
+                        <div class="dash-notif-list">
+                            <div class="dash-notif-item">
+                                <h5>Schedule Updated</h5>
+                                <p>Your behind-the-wheel session has been moved to Tuesday 9:00 AM.</p>
+                                <div class="dash-notif-time">15 minutes ago</div>
+                            </div>
+                            <div class="dash-notif-item">
+                                <h5>Test Results Available</h5>
+                                <p>Your pre-trip inspection quiz results are now available. Score: 94%</p>
+                                <div class="dash-notif-time">2 hours ago</div>
+                            </div>
+                            <div class="dash-notif-item">
+                                <h5>Payment Confirmed</h5>
+                                <p>Your installment payment of $1,200 has been processed successfully.</p>
+                                <div class="dash-notif-time">Yesterday</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="dash-profile-btn" title="John Doe">JD</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dash-content">
+
+            <!-- TAB: OVERVIEW -->
+            <div class="dash-tab active" id="tab-overview">
+                <div class="dash-welcome">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
+                        <div>
+                            <h2>Welcome back, John! <i class="fas fa-hand" style="font-size:1.25rem;"></i></h2>
+                            <p>Here's an overview of your Class A CDL training progress. You're on track for the Nov 5 state exam!</p>
+                        </div>
+                        <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(234,88,12,0.1);border:1px solid rgba(234,88,12,0.25);padding:0.4rem 0.85rem;border-radius:var(--radius-full);font-size:0.8125rem;font-weight:600;">
+                            <span style="width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;"></span>
+                            Cohort 2026-A4 &bull; Week 3 of 4
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Shortcuts -->
+                <div class="dash-quick-shortcuts">
+                    <button onclick="document.querySelector('[data-tab=\'schedule\']').click();" class="dash-panel" style="margin-bottom:0;text-align:left;padding:1.1rem 1.25rem;display:flex;align-items:center;gap:0.85rem;cursor:pointer;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);transition:var(--transition);" onmouseover="this.style.borderColor='var(--secondary)';this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='var(--border)';this.style.transform='none';">
+                        <div style="width:42px;height:42px;border-radius:10px;background:rgba(234,88,12,0.18);color:#f97316;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <div>
+                            <strong style="display:block;font-size:0.875rem;color:var(--text);">Book Driving Slot</strong>
+                            <span style="font-size:0.75rem;color:var(--text-muted);">Reserve road</span>
+                        </div>
+                    </button>
+                    <button onclick="document.querySelector('[data-tab=\'materials\']').click();" class="dash-panel" style="margin-bottom:0;text-align:left;padding:1.1rem 1.25rem;display:flex;align-items:center;gap:0.85rem;cursor:pointer;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);transition:var(--transition);" onmouseover="this.style.borderColor='var(--secondary)';this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='var(--border)';this.style.transform='none';">
+                        <div style="width:42px;height:42px;border-radius:10px;background:rgba(59,130,246,0.18);color:#60a5fa;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <strong style="display:block;font-size:0.875rem;color:var(--text);">Practice Exam</strong>
+                            <span style="font-size:0.75rem;color:var(--text-muted);">50-question mock test</span>
+                        </div>
+                    </button>
+                    <button onclick="document.querySelector('[data-tab=\'training\']').click();" class="dash-panel" style="margin-bottom:0;text-align:left;padding:1.1rem 1.25rem;display:flex;align-items:center;gap:0.85rem;cursor:pointer;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);transition:var(--transition);" onmouseover="this.style.borderColor='var(--secondary)';this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='var(--border)';this.style.transform='none';">
+                        <div style="width:42px;height:42px;border-radius:10px;background:rgba(16,185,129,0.18);color:#34d399;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <strong style="display:block;font-size:0.875rem;color:var(--text);">Pre-Trip Checklist</strong>
+                            <span style="font-size:0.75rem;color:var(--text-muted);">100-pt in-cab & engine</span>
+                        </div>
+                    </button>
+                    <button onclick="document.querySelector('[data-tab=\'payments\']').click();" class="dash-panel" style="margin-bottom:0;text-align:left;padding:1.1rem 1.25rem;display:flex;align-items:center;gap:0.85rem;cursor:pointer;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);transition:var(--transition);" onmouseover="this.style.borderColor='var(--secondary)';this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='var(--border)';this.style.transform='none';">
+                        <div style="width:42px;height:42px;border-radius:10px;background:rgba(168,85,247,0.18);color:#c084fc;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <strong style="display:block;font-size:0.875rem;color:var(--text);">Carrier Pre-Hires</strong>
+                            <span style="font-size:0.75rem;color:var(--text-muted);">2 tuition reimbursement</span>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="dash-metrics">
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top">
+                            <div class="dash-metric-icon"><i class="fas fa-road"></i></div>
+                            <span class="dash-metric-badge up">+12 hrs</span>
+                        </div>
+                        <div class="dash-metric-value">86</div>
+                        <div class="dash-metric-label">Behind-the-Wheel Hours</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top">
+                            <div class="dash-metric-icon"><i class="fas fa-book"></i></div>
+                            <span class="dash-metric-badge up">+5 hrs</span>
+                        </div>
+                        <div class="dash-metric-value">42</div>
+                        <div class="dash-metric-label">Classroom Hours</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top">
+                            <div class="dash-metric-icon"><i class="fas fa-clipboard-check"></i></div>
+                            <span class="dash-metric-badge up">94%</span>
+                        </div>
+                        <div class="dash-metric-value">7/9</div>
+                        <div class="dash-metric-label">Tests Passed</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top">
+                            <div class="dash-metric-icon"><i class="fas fa-dollar-sign"></i></div>
+                        </div>
+                        <div class="dash-metric-value">$3,600</div>
+                        <div class="dash-metric-label">Paid of $4,800 Tuition</div>
+                    </div>
+                </div>
+
+                <!-- FMCSA ELDT Graduation Milestone Roadmap -->
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h3>FMCSA ELDT Certification Roadmap</h3>
+                        <span style="font-size:0.8125rem;font-weight:600;"><i class="fas fa-shield-halved"></i> TPR Registry Verified</span>
+                    </div>
+                    <div class="dash-panel-body">
+                        <div class="eldt-roadmap-grid">
+                            <div style="background:var(--bg-input);padding:1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;">
+                                    <span style="font-size:0.75rem;font-weight:700;color:var(--text-muted);">STEP 1</span>
+                                    <span class="dash-status active" style="font-size:0.7rem;padding:0.15rem 0.45rem;">Verified</span>
+                                </div>
+                                <strong style="display:block;font-size:0.875rem;margin-bottom:0.25rem;">DOT Physical </strong>
+                                <span style="font-size:0.75rem;color:var(--text-muted);">Completed Aug 2</span>
+                            </div>
+                            <div style="background:var(--bg-input);padding:1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;">
+                                    <span style="font-size:0.75rem;font-weight:700;color:var(--text-muted);">STEP 2</span>
+                                    <span class="dash-status active" style="font-size:0.7rem;padding:0.15rem 0.45rem;">Issued</span>
+                                </div>
+                                <strong style="display:block;font-size:0.875rem;margin-bottom:0.25rem;">Commercial</strong>
+                                <span style="font-size:0.75rem;color:var(--text-muted);">Class A + Air Brakes</span>
+                            </div>
+                            <div style="background:var(--bg-input);padding:1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;">
+                                    <span style="font-size:0.75rem;font-weight:700;color:var(--text-muted);">STEP 3</span>
+                                    <span class="dash-status active" style="font-size:0.7rem;padding:0.15rem 0.45rem;">Passed</span>
+                                </div>
+                                <strong style="display:block;font-size:0.875rem;margin-bottom:0.25rem;">ELDT Theory</strong>
+                                <span style="font-size:0.75rem;color:var(--text-muted);">Score: 94% (Sep 14)</span>
+                            </div>
+                            <div style="background:var(--bg-input);padding:1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;">
+                                    <span style="font-size:0.75rem;font-weight:700;color:var(--text-muted);">STEP 4</span>
+                                    <span class="dash-status pending" style="font-size:0.7rem;padding:0.15rem 0.45rem;">82% Done</span>
+                                </div>
+                                <strong style="display:block;font-size:0.875rem;margin-bottom:0.25rem;">Yard Backing</strong>
+                                <span style="font-size:0.75rem;color:var(--text-muted);">Alley Dock & Parallel</span>
+                            </div>
+                            <div style="background:var(--bg-input);padding:1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;">
+                                    <span style="font-size:0.75rem;font-weight:700;color:var(--text-muted);">STEP 5</span>
+                                    <span class="dash-status pending" style="font-size:0.7rem;padding:0.15rem 0.45rem;">54% Done</span>
+                                </div>
+                                <strong style="display:block;font-size:0.875rem;margin-bottom:0.25rem;">Road Driving</strong>
+                                <span style="font-size:0.75rem;color:var(--text-muted);">I-40 / I-55 Routes</span>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-grid-2">
+                    <div class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h3>Training Progress</h3>
+                            <span style="font-size:0.8125rem;font-weight:600;">Week 3 of 4</span>
+                        </div>
+                        <div class="dash-panel-body">
+                            <div class="progress-bar-container">
+                                <div class="progress-label"><span>Behind-the-Wheel</span><span>86/160 hrs</span></div>
+                                <div class="progress-track"><div class="progress-fill" style="width:54%;"></div></div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-label"><span>Classroom Instruction</span><span>42/48 hrs</span></div>
+                                <div class="progress-track"><div class="progress-fill" style="width:88%;"></div></div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-label"><span>Pre-Trip Inspection</span><span>Passed (96%)</span></div>
+                                <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-label"><span>Backing Maneuvers</span><span>In Progress</span></div>
+                                <div class="progress-track"><div class="progress-fill" style="width:82%;"></div></div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-label"><span>Night Operations</span><span>8/10 hrs</span></div>
+                                <div class="progress-track"><div class="progress-fill" style="width:80%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h3>Upcoming Schedule</h3>
+                        </div>
+                        <div class="dash-panel-body">
+                            <div class="dash-table-wrap">
+<table class="dash-table dash-table-cards">
+                                <thead><tr><th>Date</th><th>Activity</th><th>Time</th></tr></thead>
+                                <tbody>
+                                    <tr><td data-label="Date">Oct 28</td><td data-label="Activity">Highway Driving &bull; I-40</td><td data-label="Time">7:00 AM</td></tr>
+                                    <tr><td data-label="Date">Oct 29</td><td data-label="Activity">Classroom &bull; HOS & Logbooks</td><td data-label="Time">9:00 AM</td></tr>
+                                    <tr><td data-label="Date">Oct 30</td><td data-label="Activity">90-Degree Alley Docking</td><td data-label="Time">7:00 AM</td></tr>
+                                    <tr><td data-label="Date">Nov 1</td><td data-label="Activity">Night Driving Session 3</td><td data-label="Time">6:00 PM</td></tr>
+                                    <tr><td data-label="Date">Nov 3</td><td data-label="Activity">Full Mock CDL Skills Exam</td><td data-label="Time">8:00 AM</td></tr>
+                                </tbody>
+                            </table>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-grid-2">
+                    <div class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h3>Recent Test Results</h3>
+                        </div>
+                        <div class="dash-panel-body">
+                            <div class="dash-table-wrap">
+<table class="dash-table dash-table-cards">
+                                <thead><tr><th>Test</th><th>Score</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    <tr><td data-label="Test">General Knowledge</td><td data-label="Score">92%</td><td data-label="Status"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Test">Air Brakes Exam</td><td data-label="Score">88%</td><td data-label="Status"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Test">Combination Vehicles</td><td data-label="Score">90%</td><td data-label="Status"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Test">100-Pt Pre-Trip Walkaround</td><td data-label="Score">96%</td><td data-label="Status"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Test">Cargo Securement & Flatbed</td><td data-label="Score">86%</td><td data-label="Status"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Test">Defensive Driving & Smith 5-Keys</td><td data-label="Score">94%</td><td data-label="Status"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Test">HazMat (H) Mock Certification</td><td data-label="Score">88%</td><td data-label="Status"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Test">Coupling & Uncoupling Air Lines</td><td data-label="Score">98%</td><td data-label="Status"><span class="dash-status active">Passed</span></td></tr>
+                                </tbody>
+                            </table>
+</div>
+                        </div>
+                    </div>
+
+                    <div class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h3>Assigned Rig & Yard Hub</h3>
+                        </div>
+                        <div class="dash-panel-body">
+                            <div style="display:flex;flex-direction:column;gap:0.85rem;">
+                                <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:0.6rem;">
+                                    <span style="font-size:0.8125rem;color:var(--text-muted);">Assigned Tractor</span>
+                                    <strong style="font-size:0.875rem;color:var(--text);">2024 Freightliner Cascadia #104</strong>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:0.6rem;">
+                                    <span style="font-size:0.8125rem;color:var(--text-muted);">Transmission</span>
+                                    <strong style="font-size:0.875rem;color:var(--text);">10-Speed Eaton Fuller Manual</strong>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:0.6rem;">
+                                    <span style="font-size:0.8125rem;color:var(--text-muted);">Trailer Unit</span>
+                                    <strong style="font-size:0.875rem;color:var(--text);">53-ft Wabash Duraplate #T-22</strong>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;">
+                                    <span style="font-size:0.8125rem;color:var(--text-muted);">Lead Instructor</span>
+                                    <strong style="font-size:0.875rem;"><i class="fas fa-user-check"></i> Mike Reynolds</strong>
+                                </div>
+                            </div>
+                            <div style="margin-top:1.15rem;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+                                <img src="assets/images/dashboard-assigned-rig-104.jpg" alt="2024 Freightliner Cascadia Rig 104 in Training Bay 4" style="width:100%;height:260px;object-fit:cover;object-position:center;display:block;">
+                                <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top, rgba(15, 12, 10, 0.95) 0%, rgba(15, 12, 10, 0.75) 60%, transparent 100%);padding:0.75rem 1rem;display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="color:#FFFFFF;font-size:0.8125rem;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,0.8);"><i class="fas fa-truck-front" style="margin-right:0.4rem;"></i> Assigned Rig #104 &bull; Bay 4</span>
+                                    <span class="dash-status active" style="font-size:0.75rem;font-weight:700;background:#10b981;border:none;color:#FFFFFF;box-shadow:0 2px 6px rgba(16,185,129,0.4);padding:0.25rem 0.65rem;">Inspected</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: TRAINING HOURS -->
+            <div class="dash-tab" id="tab-training">
+                <div class="dash-welcome">
+                    <h2>Behind-the-Wheel & Range Hours</h2>
+                    <p>Track your federally mandated FMCSA ELDT driving categories, skill evaluations, and daily tractor-trailer logs.</p>
+                </div>
+
+                <div class="dash-metrics">
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top"><div class="dash-metric-icon"><i class="fas fa-route"></i></div></div>
+                        <div class="dash-metric-value">86</div>
+                        <div class="dash-metric-label">Total Hours Logged</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top"><div class="dash-metric-icon"><i class="fas fa-bullseye"></i></div></div>
+                        <div class="dash-metric-value">74</div>
+                        <div class="dash-metric-label">Hours Remaining</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top"><div class="dash-metric-icon"><i class="fas fa-gauge-high"></i></div></div>
+                        <div class="dash-metric-value">54%</div>
+                        <div class="dash-metric-label">Progress Complete</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top"><div class="dash-metric-icon"><i class="fas fa-moon"></i></div></div>
+                        <div class="dash-metric-value">8</div>
+                        <div class="dash-metric-label">Night Driving Hours</div>
+                    </div>
+                </div>
+
+                <!-- FMCSA ELDT Category Breakdown -->
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h3>FMCSA ELDT Curriculum Category Hours Breakdown</h3>
+                        <span style="font-size:0.8125rem;color:var(--text-muted);font-weight:600;">132.0 / 182 Total Hours (72%)</span>
+                    </div>
+                    <div class="dash-panel-body">
+                        <div class="endorsement-hub-grid">
+                            <div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-label"><span>Behind-the-Wheel (Public Roads & Highway)</span><span>44.0 / 70 hrs (63%)</span></div>
+                                    <div class="progress-track"><div class="progress-fill" style="width:63%;"></div></div>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-label"><span>Range & Yard Backing Maneuvers</span><span>34.0 / 50 hrs (68%)</span></div>
+                                    <div class="progress-track"><div class="progress-fill" style="width:68%;"></div></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-label"><span>Classroom Instruction & ELDT Theory</span><span>42.0 / 48 hrs (88%)</span></div>
+                                    <div class="progress-track"><div class="progress-fill" style="width:88%;"></div></div>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-label"><span>Night & Twilight Driving Operations</span><span>8.0 / 10 hrs (80%)</span></div>
+                                    <div class="progress-track"><div class="progress-fill" style="width:80%;"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competency Evaluation Matrix & Instructor Feedback -->
+                <div class="dash-grid-2">
+                    <div class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h3>Driving Competency Evaluation Matrix</h3>
+                        </div>
+                        <div class="dash-panel-body" style="overflow-x:auto;">
+                            <div class="dash-table-wrap">
+<table class="dash-table dash-table-cards">
+                                <thead><tr><th>Maneuver / Skill</th><th>Score</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    <tr><td data-label="Maneuver / Skill">100-Pt Pre-Trip & Air Brake Test</td><td data-label="Score">96 / 100</td><td data-label="Status"><span class="dash-status active">Certified</span></td></tr>
+                                    <tr><td data-label="Maneuver / Skill">Straight-Line Backing (100 ft)</td><td data-label="Score">100 / 100</td><td data-label="Status"><span class="dash-status active">Certified</span></td></tr>
+                                    <tr><td data-label="Maneuver / Skill">Offset Backing (Left & Right)</td><td data-label="Score">94 / 100</td><td data-label="Status"><span class="dash-status active">Certified</span></td></tr>
+                                    <tr><td data-label="Maneuver / Skill">90-Degree Alley Docking</td><td data-label="Score">88 / 100</td><td data-label="Status"><span class="dash-status active">Proficient</span></td></tr>
+                                    <tr><td data-label="Maneuver / Skill">Conventional Parallel Parking</td><td data-label="Score">82 / 100</td><td data-label="Status"><span class="dash-status pending">In Practice</span></td></tr>
+                                    <tr><td data-label="Maneuver / Skill">5th-Wheel Coupling & Air Lines</td><td data-label="Score">98 / 100</td><td data-label="Status"><span class="dash-status active">Certified</span></td></tr>
+                                    <tr><td data-label="Maneuver / Skill">Mountain Grade / Jake Brake</td><td data-label="Score">92 / 100</td><td data-label="Status"><span class="dash-status active">Proficient</span></td></tr>
+                                </tbody>
+                            </table>
+</div>
+                        </div>
+                    </div>
+
+                    <div class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h3>Instructor Coaching Notes</h3>
+                        </div>
+                        <div class="dash-panel-body">
+                            <div style="display:flex;flex-direction:column;gap:1rem;">
+                                <div style="background:var(--bg-input);padding:0.9rem 1rem;border-radius:var(--radius);border-left:3px solid var(--secondary);">
+                                    <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+                                        <strong style="font-size:0.875rem;">Mike Reynolds &bull; Lead Road Coach</strong>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);">Oct 25</span>
+                                    </div>
+                                    <p style="font-size:0.8125rem;color:var(--text-secondary);margin:0;line-height:1.5;">"Excellent mirror check rhythm (every 5-8 seconds) and crisp double-clutch downshifting on the I-40 interchange. Maintained safe following distance in heavy rain."</p>
+                                </div>
+                                <div style="background:var(--bg-input);padding:0.9rem 1rem;border-radius:var(--radius);border-left:3px solid #3b82f6;">
+                                    <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+                                        <strong style="font-size:0.875rem;">Robert Garcia &bull; Range Specialist</strong>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);">Oct 24</span>
+                                    </div>
+                                    <p style="font-size:0.8125rem;color:var(--text-secondary);margin:0;line-height:1.5;">"Solid 45-degree angle setup on alley docking today. Remember to make your G.O.A.L. (Get Out And Look) stop before final trailer entry to check the rear pivot cone."</p>
+                                </div>
+                                <div style="background:var(--bg-input);padding:0.9rem 1rem;border-radius:var(--radius);border-left:3px solid #10b981;">
+                                    <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+                                        <strong style="font-size:0.875rem;">Sarah Mitchell &bull; Technical Proctor</strong>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);">Oct 20</span>
+                                    </div>
+                                    <p style="font-size:0.8125rem;color:var(--text-secondary);margin:0;line-height:1.5;">"Pre-trip walkaround timing clocked in at 24 minutes, well under the 40-minute state ceiling. Identified all slack adjusters and brake chamber pushrods flawlessly."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Hours Log -->
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h3>Detailed Hours Log</h3>
+                        <button class="btn btn-secondary btn-sm"><i class="fas fa-file-arrow-down"></i> Export Official Log (PDF)</button>
+                    </div>
+                    <div class="dash-panel-body" style="overflow-x:auto;">
+                        <div class="dash-table-wrap">
+<table class="dash-table dash-table-cards">
+                            <thead><tr><th>Date</th><th>Activity / Route</th><th>Instructor</th><th>Hours</th><th>Miles</th><th>Weather</th><th>Type</th></tr></thead>
+                            <tbody>
+                                <tr><td data-label="Date">Oct 25</td><td data-label="Activity / Route">Highway Driving &bull; I-40 East Corridor</td><td data-label="Instructor">Mike Reynolds</td><td data-label="Hours">4.0</td><td data-label="Miles">142 mi</td><td data-label="Weather">Light Rain</td><td data-label="Type"><span class="dash-status active">Road</span></td></tr>
+                                <tr><td data-label="Date">Oct 24</td><td data-label="Activity / Route">90-Degree Alley Docking Practice</td><td data-label="Instructor">Robert Garcia</td><td data-label="Hours">3.0</td><td data-label="Miles">8 mi</td><td data-label="Weather">Clear</td><td data-label="Type"><span class="dash-status pending">Range</span></td></tr>
+                                <tr><td data-label="Date">Oct 23</td><td data-label="Activity / Route">City Driving &bull; Downtown Memphis & US-61</td><td data-label="Instructor">Sarah Mitchell</td><td data-label="Hours">3.5</td><td data-label="Miles">54 mi</td><td data-label="Weather">Overcast</td><td data-label="Type"><span class="dash-status active">Road</span></td></tr>
+                                <tr><td data-label="Date">Oct 22</td><td data-label="Activity / Route">Straight-line & Offset Backing</td><td data-label="Instructor">Robert Garcia</td><td data-label="Hours">2.5</td><td data-label="Miles">6 mi</td><td data-label="Weather">Clear</td><td data-label="Type"><span class="dash-status pending">Range</span></td></tr>
+                                <tr><td data-label="Date">Oct 21</td><td data-label="Activity / Route">Night Operations & Glare Discipline</td><td data-label="Instructor">Mike Reynolds</td><td data-label="Hours">4.0</td><td data-label="Miles">110 mi</td><td data-label="Weather">Dark / Clear</td><td data-label="Type"><span class="dash-status completed">Night</span></td></tr>
+                                <tr><td data-label="Date">Oct 20</td><td data-label="Activity / Route">100-Point Pre-Trip & Air Brake Lab</td><td data-label="Instructor">Sarah Mitchell</td><td data-label="Hours">2.0</td><td data-label="Miles">&mdash;</td><td data-label="Weather">Shop / Indoor</td><td data-label="Type"><span class="dash-status pending">Range</span></td></tr>
+                                <tr><td data-label="Date">Oct 18</td><td data-label="Activity / Route">Highway Driving &bull; I-55 South to Hernando</td><td data-label="Instructor">Mike Reynolds</td><td data-label="Hours">4.0</td><td data-label="Miles">128 mi</td><td data-label="Weather">Windy</td><td data-label="Type"><span class="dash-status active">Road</span></td></tr>
+                                <tr><td data-label="Date">Oct 16</td><td data-label="Activity / Route">Fifth-Wheel Coupling & Air Line Hookup</td><td data-label="Instructor">Robert Garcia</td><td data-label="Hours">3.0</td><td data-label="Miles">4 mi</td><td data-label="Weather">Clear</td><td data-label="Type"><span class="dash-status pending">Range</span></td></tr>
+                                <tr><td data-label="Date">Oct 14</td><td data-label="Activity / Route">Skid Simulator & Adverse Weather Lab</td><td data-label="Instructor">Sarah Mitchell</td><td data-label="Hours">4.0</td><td data-label="Miles">&mdash;</td><td data-label="Weather">Simulated Wet</td><td data-label="Type"><span class="dash-status completed">Sim</span></td></tr>
+                                <tr><td data-label="Date">Oct 11</td><td data-label="Activity / Route">Shifting & Transmission Lab (10-Speed)</td><td data-label="Instructor">Mike Reynolds</td><td data-label="Hours">3.5</td><td data-label="Miles">45 mi</td><td data-label="Weather">Clear</td><td data-label="Type"><span class="dash-status active">Road</span></td></tr>
+                            </tbody>
+                        </table>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: SCHEDULE & TESTS -->
+            <div class="dash-tab" id="tab-schedule">
+                <div class="dash-welcome">
+                    <h2>Schedule & Testing Center</h2>
+                    <p>Manage upcoming behind-the-wheel slots, view mock evaluation critiques, and track your state licensing exam date.</p>
+                </div>
+
+                <!-- State CDL Skills Test Appointment Card -->
+                <div class="dash-panel" style="border: 2px solid rgba(234,88,12,0.4);background:linear-gradient(135deg, var(--bg-card) 0%, rgba(234,88,12,0.06) 100%);">
+                    <div class="dash-panel-header" style="border-bottom:1px solid rgba(234,88,12,0.2);">
+                        <div style="display:flex;align-items:center;gap:0.75rem;">
+                            <div style="width:36px;height:36px;border-radius:50%;background:rgba(234,88,12,0.15);display:flex;align-items:center;justify-content:center;font-size:1rem;">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin:0;font-size:1.0625rem;">Official State CDL Practical Exam Scheduled</h3>
+                                <span style="font-size:0.75rem;color:var(--text-muted);">Confirmed with Tennessee Department of Safety & Homeland Security</span>
+                            </div>
+                        </div>
+                        <span class="dash-status completed" style="font-size:0.8125rem;"><i class="fas fa-calendar-check"></i> Nov 5, 2026 @ 8:30 AM</span>
+                    </div>
+                    <div class="dash-panel-body">
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;">
+                            <div>
+                                <strong style="display:block;font-size:0.8125rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:0.25rem;">Testing Station</strong>
+                                <p style="font-size:0.9375rem;color:var(--text);margin:0 0 0.75rem;font-weight:600;">Tennessee Driver Services Center<br><span style="font-size:0.8125rem;font-weight:400;color:var(--text-secondary);">6340 Summer Ave, Memphis, TN 38134</span></p>
+                                
+                                <strong style="display:block;font-size:0.8125rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:0.25rem;">Assigned Rig & Escort Coach</strong>
+                                <p style="font-size:0.875rem;color:var(--text);margin:0;font-weight:500;">RoadMaster Cascadia #104 &bull; Escort: Sarah Mitchell</p>
+                            </div>
+                            <div>
+                                <strong style="display:block;font-size:0.8125rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:0.5rem;">Required Checklist for Test Day</strong>
+                                <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.8125rem;">
+                                    <div style="display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-circle-check"></i> <span>Valid TN Class D Driver's License</span></div>
+                                    <div style="display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-circle-check"></i> <span>Unexpired DOT Medical Card (Form MCSA-5876)</span></div>
+                                    <div style="display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-circle-check"></i> <span>Commercial Learner Permit (CLP)</span></div>
+                                    <div style="display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-circle-check"></i> <span>RoadMaster ELDT Graduation Certificate (Auto-Uploaded to TPR)</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Width Panel: Upcoming Training Sessions (Eliminates Sidescroll) -->
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <div style="display:flex;align-items:center;gap:0.75rem;">
+                            <i class="fas fa-calendar-days" style="font-size:1.15rem;"></i>
+                            <h3 style="margin:0;">Upcoming Behind-the-Wheel &amp; Range Training Sessions</h3>
+                        </div>
+                        <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+                            <span class="dash-status active" style="font-size:0.75rem;"><i class="fas fa-circle-check"></i> 7 Sessions Confirmed</span>
+                            <button class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Request Session</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel-body">
+                        <div class="dash-table-wrap">
+                            <table class="dash-table dash-table-cards">
+                                <thead>
+                                    <tr>
+                                        <th style="width:90px;">Date</th>
+                                        <th>Session Focus</th>
+                                        <th style="width:130px;">Instructor</th>
+                                        <th style="width:140px;">Location</th>
+                                        <th style="width:100px;text-align:right;">Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td data-label="Date"><strong>Oct 28</strong></td><td data-label="Session Focus">Highway &amp; Ramp Merging</td><td data-label="Instructor"><i class="fas fa-user" style="font-size:0.75rem;margin-right:0.25rem;"></i> Mike R.</td><td data-label="Location"><i class="fas fa-location-dot" style="font-size:0.75rem;margin-right:0.25rem;"></i> I-40 East</td><td data-label="Time" style="text-align:right;"><strong>7:00 AM</strong></td></tr>
+                                    <tr><td data-label="Date"><strong>Oct 29</strong></td><td data-label="Session Focus">Classroom &bull; ELD &amp; HOS Compliance</td><td data-label="Instructor"><i class="fas fa-user" style="font-size:0.75rem;margin-right:0.25rem;"></i> David P.</td><td data-label="Location"><i class="fas fa-location-dot" style="font-size:0.75rem;margin-right:0.25rem;"></i> Room 102</td><td data-label="Time" style="text-align:right;"><strong>9:00 AM</strong></td></tr>
+                                    <tr><td data-label="Date"><strong>Oct 30</strong></td><td data-label="Session Focus">90&deg; Alley Docking Range Practice</td><td data-label="Instructor"><i class="fas fa-user" style="font-size:0.75rem;margin-right:0.25rem;"></i> Robert G.</td><td data-label="Location"><i class="fas fa-location-dot" style="font-size:0.75rem;margin-right:0.25rem;"></i> Bay 4 Range</td><td data-label="Time" style="text-align:right;"><strong>7:00 AM</strong></td></tr>
+                                    <tr><td data-label="Date"><strong>Nov 1</strong></td><td data-label="Session Focus">Night Operations Driving Run 3</td><td data-label="Instructor"><i class="fas fa-user" style="font-size:0.75rem;margin-right:0.25rem;"></i> Mike R.</td><td data-label="Location"><i class="fas fa-location-dot" style="font-size:0.75rem;margin-right:0.25rem;"></i> US-61 South</td><td data-label="Time" style="text-align:right;"><strong>6:00 PM</strong></td></tr>
+                                    <tr><td data-label="Date"><strong>Nov 2</strong></td><td data-label="Session Focus">Tanker &amp; HazMat Endorsement Review</td><td data-label="Instructor"><i class="fas fa-user" style="font-size:0.75rem;margin-right:0.25rem;"></i> Sarah M.</td><td data-label="Location"><i class="fas fa-location-dot" style="font-size:0.75rem;margin-right:0.25rem;"></i> Room 104</td><td data-label="Time" style="text-align:right;"><strong>10:00 AM</strong></td></tr>
+                                    <tr><td data-label="Date"><strong>Nov 3</strong></td><td data-label="Session Focus">Full Mock CDL Skills Exam Simulation</td><td data-label="Instructor"><i class="fas fa-user" style="font-size:0.75rem;margin-right:0.25rem;"></i> Sarah M.</td><td data-label="Location"><i class="fas fa-location-dot" style="font-size:0.75rem;margin-right:0.25rem;"></i> Test Range</td><td data-label="Time" style="text-align:right;"><strong>8:00 AM</strong></td></tr>
+                                    <tr><td data-label="Date"><strong>Nov 4</strong></td><td data-label="Session Focus">Pre-Test Vehicle Walkaround Inspection</td><td data-label="Instructor"><i class="fas fa-user" style="font-size:0.75rem;margin-right:0.25rem;"></i> Robert G.</td><td data-label="Location"><i class="fas fa-location-dot" style="font-size:0.75rem;margin-right:0.25rem;"></i> Shop Bay 1</td><td data-label="Time" style="text-align:right;"><strong>1:00 PM</strong></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Width Panel: Test & Exam Results (Eliminates Sidescroll) -->
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <div style="display:flex;align-items:center;gap:0.75rem;">
+                            <i class="fas fa-square-poll-vertical" style="font-size:1.15rem;"></i>
+                            <h3 style="margin:0;">Official FMCSA ELDT &amp; State Written Exam Results</h3>
+                        </div>
+                        <div style="display:flex;gap:0.75rem;align-items:center;">
+                            <span class="dash-status active" style="font-size:0.75rem;"><i class="fas fa-shield-check"></i> 7 of 9 Passed &bull; 92.4% Avg</span>
+                        </div>
+                    </div>
+                    <div class="dash-panel-body">
+                        <div class="dash-table-wrap">
+                            <table class="dash-table dash-table-cards">
+                                <thead>
+                                    <tr>
+                                        <th>Exam Module</th>
+                                        <th style="width:110px;">Date</th>
+                                        <th style="width:100px;">Score</th>
+                                        <th style="width:120px;text-align:right;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td data-label="Exam Module"><strong>General Knowledge Theory Exam</strong></td><td data-label="Date">Sep 14</td><td data-label="Score"><strong>92%</strong></td><td data-label="Status" style="text-align:right;"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Exam Module"><strong>Air Brakes Systems Written Test</strong></td><td data-label="Date">Sep 18</td><td data-label="Score"><strong>88%</strong></td><td data-label="Status" style="text-align:right;"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Exam Module"><strong>Combination Vehicles Endorsement Exam</strong></td><td data-label="Date">Sep 22</td><td data-label="Score"><strong>90%</strong></td><td data-label="Status" style="text-align:right;"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Exam Module"><strong>100-Point Pre-Trip Inspection Practical</strong></td><td data-label="Date">Oct 05</td><td data-label="Score"><strong>96%</strong></td><td data-label="Status" style="text-align:right;"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Exam Module"><strong>Cargo Securement, Weight &amp; Axle Distribution</strong></td><td data-label="Date">Oct 12</td><td data-label="Score"><strong>86%</strong></td><td data-label="Status" style="text-align:right;"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Exam Module"><strong>Defensive Driving &amp; Smith 5-Keys Practical</strong></td><td data-label="Date">Oct 19</td><td data-label="Score"><strong>94%</strong></td><td data-label="Status" style="text-align:right;"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Exam Module"><strong>Hazardous Materials (H) Mock Certification</strong></td><td data-label="Date">Oct 26</td><td data-label="Score"><strong>88%</strong></td><td data-label="Status" style="text-align:right;"><span class="dash-status active">Passed</span></td></tr>
+                                    <tr><td data-label="Exam Module"><strong>Full Mock CDL Skills Exam (Pre-Trip + Range)</strong></td><td data-label="Date">Nov 03</td><td data-label="Score">&mdash;</td><td data-label="Status" style="text-align:right;"><span class="dash-status pending">Upcoming</span></td></tr>
+                                    <tr><td data-label="Exam Module"><strong>Official State CDL Practical Exam</strong></td><td data-label="Date">Nov 05</td><td data-label="Score">&mdash;</td><td data-label="Status" style="text-align:right;"><span class="dash-status completed">Scheduled</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Endorsement Readiness Hub -->
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h3>Endorsement Testing Readiness Hub</h3>
+                        <span style="font-size:0.8125rem;color:var(--text-muted);">Boost your starting salary by up to $15,000/yr with endorsements</span>
+                    </div>
+                    <div class="dash-panel-body">
+                        <div class="endorsement-hub-grid">
+                            <div style="background:var(--bg-input);padding:1.1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                                    <strong style="font-size:0.9375rem;"><i class="fas fa-radiation" style="margin-right:0.4rem;"></i> HazMat (H)</strong>
+                                    <span class="dash-status active" style="font-size:0.75rem;">88% Ready</span>
+                                </div>
+                                <p style="font-size:0.8125rem;color:var(--text-muted);margin:0 0 0.85rem;">49 CFR regulations, placarding, shipping papers, security plans.</p>
+                                <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-play"></i> Launch Practice Test</button>
+                            </div>
+                            <div style="background:var(--bg-input);padding:1.1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                                    <strong style="font-size:0.9375rem;"><i class="fas fa-droplet" style="margin-right:0.4rem;"></i> Tanker (N)</strong>
+                                    <span class="dash-status active" style="font-size:0.75rem;">96% Ready</span>
+                                </div>
+                                <p style="font-size:0.8125rem;color:var(--text-muted);margin:0 0 0.85rem;">Surge dynamics, baffles vs smooth bore and emergency roll prevention.</p>
+                                <button class="btn btn-primary btn-sm w-full"><i class="fas fa-check"></i> Eligible for DMV Add-on</button>
+                            </div>
+                            <div style="background:var(--bg-input);padding:1.1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                                    <strong style="font-size:0.9375rem;"><i class="fas fa-trailer" style="margin-right:0.4rem;"></i> Doubles </strong>
+                                    <span class="dash-status active" style="font-size:0.75rem;">92% Ready</span>
+                                </div>
+                                <p style="font-size:0.8125rem;color:var(--text-muted);margin:0 0 0.85rem;">Converter dollies, crack-the-whip mitigation, coupling sequence. </p>
+                                <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-play"></i> Launch Practice Test</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: COURSE MATERIALS -->
+            <div class="dash-tab" id="tab-materials">
+                <div class="dash-welcome">
+                    <h2>Course Materials & Training Library</h2>
+                    <p>Access your official FMCSA curriculum manuals, HD video masterclasses, pre-trip diagrams, and 500+ interactive test questions.</p>
+                </div>
+
+                <!-- Study Stats Ribbon -->
+                <div class="dash-study-stats-grid">
+                    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;">
+                        <i class="fas fa-book-open" style="font-size:1.5rem;"></i>
+                        <div>
+                            <strong style="display:block;font-size:1.125rem;color:var(--text);">12 Resources</strong>
+                            <span style="font-size:0.75rem;color:var(--text-muted);">PDFs, Videos, and Interactive Tools</span>
+                        </div>
+                    </div>
+                    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;">
+                        <i class="fas fa-circle-question" style="font-size:1.5rem;"></i>
+                        <div>
+                            <strong style="display:block;font-size:1.125rem;color:var(--text);">480 / 650</strong>
+                            <span style="font-size:0.75rem;color:var(--text-muted);">Practice Questions Bank Attempted</span>
+                        </div>
+                    </div>
+                    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;">
+                        <i class="fas fa-chart-line" style="font-size:1.5rem;"></i>
+                        <div>
+                            <strong style="display:block;font-size:1.125rem;color:var(--text);">94.2% Ave Score</strong>
+                            <span style="font-size:0.75rem;color:var(--text-muted);">Ready for DMV Written Exam</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-material-grid">
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-file-pdf dash-material-icon"></i>
+                            <h4>CDL General Knowledge</h4>
+                            <p>Complete official FMCSA curriculum manual for the 50-question exam.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-download"></i> Download PDF (4.2 MB)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-file-pdf dash-material-icon"></i>
+                            <h4>Air Brake Systems</h4>
+                            <p>Pneumatic piping diagrams, governor cut-in/out pressures, and low-air alarm tests.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-download"></i> Download PDF (2.8 MB)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-file-pdf dash-material-icon"></i>
+                            <h4>Pre-Trip Checklist</h4>
+                            <p>Engine compartment, coupling systems, and full-vehicle walkaround guide.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-download"></i> Download PDF (1.5 MB)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-video dash-material-icon"></i>
+                            <h4>Backing Maneuvers</h4>
+                            <p>In-cab and drone training for straight-line, offset backing, and 90-degree docking.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-play"></i> Watch Video (28 mins)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-file-pdf dash-material-icon"></i>
+                            <h4>HOS &amp; ELD Compliance</h4>
+                            <p>FMCSA 11-hour driving limits, 14-hour duty windows, 34-hour restarts, and ELD logs.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-download"></i> Download PDF (3.1 MB)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-clipboard-question dash-material-icon"></i>
+                            <h4> Practice Test Bank</h4>
+                            <p>650+ simulated state questions with instant answer explanations and scoring.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-play"></i> Start Practice (50 Qs)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-circle-play dash-material-icon"></i>
+                            <h4>In-Cab &amp; Air Brake Video</h4>
+                            <p>Step-by-step air brake video demonstration of mandatory governor, alarm and button.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-play"></i> Watch Video (18 mins)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-file-pdf dash-material-icon"></i>
+                            <h4>HazMat &amp; Placarding Guide</h4>
+                            <p>Full 9-hazard class breakdown, ERG guidebook navigation, and emergency spill protocol.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-download"></i> Download PDF (5.6 MB)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-mountain dash-material-icon"></i>
+                            <h4>Mountain Driving </h4>
+                            <p>Steep downhill descent speeds, gear selection, brake fade mitigation, and runaway ramps.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-download"></i> Download PDF (2.1 MB)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-headphones dash-material-icon"></i>
+                            <h4>CDL Audio Lectures</h4>
+                            <p>High-yield audio lessons and memory mnemonics for pre-trip components and braking.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-volume-high"></i> Listen to Audio (1 hr 12m)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-droplet dash-material-icon"></i>
+                            <h4>Tanker Surge</h4>
+                            <p>Liquid surge physics, baffle mechanics, outage allowances, and tanker steering safety.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-download"></i> Download PDF (3.4 MB)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel dash-material-card">
+                        <div class="dash-panel-body">
+                            <i class="fas fa-map-location-dot dash-material-icon"></i>
+                            <h4>Commercial Atlas </h4>
+                            <p>Low-clearance bridge charts, restricted truck routes, hazmat corridors, and weigh stations.</p>
+                            <button class="btn btn-secondary btn-sm w-full"><i class="fas fa-download"></i> Download PDF (4.8 MB)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: PAYMENTS -->
+            <div class="dash-tab" id="tab-payments">
+                <div class="dash-welcome">
+                    <h2>Payments & Tuition Billing</h2>
+                    <p>Track your installment schedule, view tax receipts, and monitor your carrier tuition reimbursement status.</p>
+                </div>
+
+                <div class="dash-metrics">
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top"><div class="dash-metric-icon"><i class="fas fa-receipt"></i></div></div>
+                        <div class="dash-metric-value">$4,800</div>
+                        <div class="dash-metric-label">Total Tuition</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top"><div class="dash-metric-icon"><i class="fas fa-check-circle"></i></div></div>
+                        <div class="dash-metric-value">$3,600</div>
+                        <div class="dash-metric-label">Amount Paid</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top"><div class="dash-metric-icon"><i class="fas fa-clock"></i></div></div>
+                        <div class="dash-metric-value">$1,200</div>
+                        <div class="dash-metric-label">Balance Remaining</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-top"><div class="dash-metric-icon"><i class="fas fa-calendar-check"></i></div></div>
+                        <div class="dash-metric-value">Nov 1</div>
+                        <div class="dash-metric-label">Final Installment Due</div>
+                    </div>
+                </div>
+
+                <!-- Carrier Tuition Reimbursement Program Tracker -->
+                <div class="dash-panel" style="border: 2px solid rgba(16,185,129,0.35);background:linear-gradient(135deg, var(--bg-card) 0%, rgba(16,185,129,0.06) 100%);">
+                    <div class="dash-panel-header" style="border-bottom:1px solid rgba(16,185,129,0.2);">
+                        <div style="display:flex;align-items:center;gap:0.75rem;">
+                            <div style="width:36px;height:36px;border-radius:50%;background:rgba(16,185,129,0.15);display:flex;align-items:center;justify-content:center;font-size:1rem;">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin:0;font-size:1.0625rem;">Contracted Carrier Tuition Reimbursement Active</h3>
+                                <span style="font-size:0.75rem;color:var(--text-muted);">Pre-hire verification confirmed with Werner Enterprises &amp; Swift Transportation</span>
+                            </div>
+                        </div>
+                        <span class="dash-status active" style="font-size:0.8125rem;"><i class="fas fa-circle-check"></i> Up to $7,000 Reimbursement</span>
+                    </div>
+                    <div class="dash-panel-body">
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;">
+                            <div>
+                                <strong style="display:block;font-size:0.8125rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:0.25rem;">How It Works</strong>
+                                <p style="font-size:0.875rem;color:var(--text);margin:0;line-height:1.5;">Upon starting employment, your hiring carrier reimburses your tuition in monthly payments of <strong>$250 to $300/month</strong> directly in addition to your regular driver salary.</p>
+                            </div>
+                            <div>
+                                <strong style="display:block;font-size:0.8125rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:0.25rem;">Tuition Documentation</strong>
+                                <p style="font-size:0.875rem;color:var(--text);margin:0 0 0.5rem;line-height:1.5;">Your itemized proof-of-payment certificate will be auto-generated and emailed to carrier HR immediately following graduation.</p>
+                                <span style="font-size:0.75rem;font-weight:600;"><i class="fas fa-check-double"></i> Student Pre-Hire Letter #WH-8491 On File</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Width Panel: Payment History & Receipts (Eliminates Sidescroll) -->
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <div style="display:flex;align-items:center;gap:0.75rem;">
+                            <i class="fas fa-receipt" style="font-size:1.15rem;"></i>
+                            <h3 style="margin:0;">Payment History &amp; Receipts</h3>
+                        </div>
+                        <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-file-arrow-down"></i> Download All Receipts (PDF)</button>
+                            <button class="btn btn-primary btn-sm"><i class="fas fa-credit-card"></i> Pay Balance ($1,200)</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel-body" style="overflow-x:auto;">
+                        <div class="dash-table-wrap">
+                            <table class="dash-table dash-table-cards">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Amount</th>
+                                        <th>Payment Method</th>
+                                        <th>Status</th>
+                                        <th>Tax / Receipt</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td data-label="Date">Oct 1, 2026</td>
+                                        <td data-label="Description"><strong>Installment 3 of 4</strong></td>
+                                        <td data-label="Amount"><strong>$1,200.00</strong></td>
+                                        <td data-label="Payment Method"><i class="fab fa-cc-visa" style="margin-right:0.35rem;"></i> Visa &bull;&bull;&bull;&bull; 4242</td>
+                                        <td data-label="Status"><span class="dash-status active">Paid</span></td>
+                                        <td data-label="Tax / Receipt"><a href="#" class="btn btn-secondary btn-sm" style="padding:0.25rem 0.65rem;font-size:0.75rem;"><i class="fas fa-download"></i> Receipt (PDF)</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="Date">Sep 1, 2026</td>
+                                        <td data-label="Description"><strong>Installment 2 of 4</strong></td>
+                                        <td data-label="Amount"><strong>$1,200.00</strong></td>
+                                        <td data-label="Payment Method"><i class="fab fa-cc-visa" style="margin-right:0.35rem;"></i> Visa &bull;&bull;&bull;&bull; 4242</td>
+                                        <td data-label="Status"><span class="dash-status active">Paid</span></td>
+                                        <td data-label="Tax / Receipt"><a href="#" class="btn btn-secondary btn-sm" style="padding:0.25rem 0.65rem;font-size:0.75rem;"><i class="fas fa-download"></i> Receipt (PDF)</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="Date">Aug 1, 2026</td>
+                                        <td data-label="Description"><strong>Installment 1 of 4 (Tuition Deposit)</strong></td>
+                                        <td data-label="Amount"><strong>$1,200.00</strong></td>
+                                        <td data-label="Payment Method"><i class="fab fa-cc-visa" style="margin-right:0.35rem;"></i> Visa &bull;&bull;&bull;&bull; 4242</td>
+                                        <td data-label="Status"><span class="dash-status active">Paid</span></td>
+                                        <td data-label="Tax / Receipt"><a href="#" class="btn btn-secondary btn-sm" style="padding:0.25rem 0.65rem;font-size:0.75rem;"><i class="fas fa-download"></i> Receipt (PDF)</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="Date">Nov 1, 2026</td>
+                                        <td data-label="Description"><strong>Installment 4 of 4 (Final Balance)</strong></td>
+                                        <td data-label="Amount"><strong>$1,200.00</strong></td>
+                                        <td data-label="Payment Method"><i class="fas fa-calendar-check" style="margin-right:0.35rem;"></i> Auto-Debit Scheduled</td>
+                                        <td data-label="Status"><span class="dash-status pending">Upcoming</span></td>
+                                        <td data-label="Tax / Receipt"><span style="color:var(--text-muted);font-size:0.8125rem;">Invoice Pending</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2-Column Split: Saved Methods & Tax Documentation -->
+                <div class="dash-grid-2">
+                    <!-- Panel 1: Saved Payment Methods -->
+                    <div class="dash-panel" style="margin-bottom:0;">
+                        <div class="dash-panel-header">
+                            <div style="display:flex;align-items:center;gap:0.75rem;">
+                                <i class="fas fa-wallet" style="font-size:1.1rem;"></i>
+                                <h3 style="margin:0;">Saved Payment Methods</h3>
+                            </div>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-plus"></i> Add Method</button>
+                        </div>
+                        <div class="dash-panel-body">
+                            <div style="display:flex;flex-direction:column;gap:0.875rem;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-input);padding:0.875rem 1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                    <div style="display:flex;align-items:center;gap:0.85rem;">
+                                        <i class="fab fa-cc-visa" style="font-size:1.75rem;"></i>
+                                        <div>
+                                            <strong style="display:block;font-size:0.875rem;">Visa ending in 4242</strong>
+                                            <span style="font-size:0.75rem;color:var(--text-muted);">Expires 09/2028 &bull; Primary Card</span>
+                                        </div>
+                                    </div>
+                                    <span class="dash-status active" style="font-size:0.7rem;">Default</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-input);padding:0.875rem 1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                    <div style="display:flex;align-items:center;gap:0.85rem;">
+                                        <i class="fas fa-building-columns" style="font-size:1.5rem;"></i>
+                                        <div>
+                                            <strong style="display:block;font-size:0.875rem;">First Horizon Bank Checking</strong>
+                                            <span style="font-size:0.75rem;color:var(--text-muted);">Account ending in 8819 &bull; ACH Verified</span>
+                                        </div>
+                                    </div>
+                                    <span class="dash-status active" style="font-size:0.7rem;">Verified</span>
+                                </div>
+                                <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:var(--radius);padding:0.75rem 1rem;display:flex;align-items:center;justify-content:space-between;">
+                                    <div style="display:flex;align-items:center;gap:0.6rem;">
+                                        <i class="fas fa-circle-check"></i>
+                                        <span style="font-size:0.8125rem;color:var(--text);">Auto-Pay is <strong>Active</strong></span>
+                                    </div>
+                                    <span style="font-size:0.75rem;font-weight:600;">Scheduled</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Tax Documents & Carrier Reimbursement Statements -->
+                    <div class="dash-panel" style="margin-bottom:0;">
+                        <div class="dash-panel-header">
+                            <div style="display:flex;align-items:center;gap:0.75rem;">
+                                <i class="fas fa-file-invoice" style="font-size:1.1rem;"></i>
+                                <h3 style="margin:0;">Tax Documents &amp; Statements</h3>
+                            </div>
+                            <span class="dash-status active" style="font-size:0.7rem;"><i class="fas fa-shield-check"></i> IRS Form 1098</span>
+                        </div>
+                        <div class="dash-panel-body">
+                            <div style="display:flex;flex-direction:column;gap:0.875rem;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-input);padding:0.875rem 1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                    <div>
+                                        <strong style="display:block;font-size:0.875rem;">Annual Form 1098</strong>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);">Tax year 2026 tuition tax credit statement</span>
+                                    </div>
+                                    <button class="btn btn-secondary btn-sm"><i class="fas fa-file-pdf"></i> Download</button>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-input);padding:0.875rem 1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                    <div>
+                                        <strong style="display:block;font-size:0.875rem;">Carrier Tuition Reimbursement Packet</strong>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);">Certified payment records for carrier HR</span>
+                                    </div>
+                                    <button class="btn btn-secondary btn-sm"><i class="fas fa-download"></i> PDF Packet</button>
+                                </div>
+                                
+                                <div style="border-top:1px solid var(--border);padding-top:0.75rem;display:flex;align-items:center;gap:0.5rem;font-size:0.75rem;color:var(--text-muted);">
+                                    <i class="fas fa-circle-info"></i>
+                                    <span>Have tuition reimbursement questions? Call admissions at <strong>(800) 555-0123</strong>.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: SETTINGS -->
+            <div class="dash-tab" id="tab-settings">
+                <div class="dash-welcome">
+                    <h2>Account Settings & Compliance Vault</h2>
+                    <p>Manage your profile, DOT compliance documents, automated SMS/email alerts, and security credentials.</p>
+                </div>
+
+                <div class="dash-grid-2">
+                    <div class="dash-panel">
+                        <div class="dash-panel-header"><h3>Personal Information</h3></div>
+                        <div class="dash-panel-body">
+                            <form onsubmit="event.preventDefault(); alert('Profile updated successfully!');">
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                                    <div class="form-group">
+                                        <label class="form-label">First Name</label>
+                                        <input type="text" class="form-input" value="John">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Last Name</label>
+                                        <input type="text" class="form-input" value="Doe">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-input" value="john.doe@email.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-input" value="(555) 123-4567">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Residential Address</label>
+                                    <input type="text" class="form-input" value="742 Evergreen Terrace, Memphis, TN 38116">
+                                </div>
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Profile Changes</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="dash-panel">
+                        <div class="dash-panel-header"><h3>Program & Cohort Details</h3></div>
+                        <div class="dash-panel-body">
+                            <div style="display:flex;flex-direction:column;gap:0.85rem;">
+                                <div style="border-bottom:1px solid var(--border);padding-bottom:0.5rem;">
+                                    <span style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;letter-spacing:0.05em;display:block;margin-bottom:0.2rem;">Enrolled Program</span>
+                                    <p style="font-weight:600;margin:0;font-size:0.9375rem;">Class A CDL &bull; 160-Hour Tractor-Trailer Training</p>
+                                </div>
+                                <div style="border-bottom:1px solid var(--border);padding-bottom:0.5rem;display:flex;justify-content:space-between;">
+                                    <div>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;display:block;margin-bottom:0.2rem;">Student ID</span>
+                                        <strong style="font-size:0.875rem;">RM-2026-04521</strong>
+                                    </div>
+                                    <div>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;display:block;margin-bottom:0.2rem;">Cohort</span>
+                                        <strong style="font-size:0.875rem;">2026-A4 (Full-Time)</strong>
+                                    </div>
+                                </div>
+                                <div style="border-bottom:1px solid var(--border);padding-bottom:0.5rem;display:flex;justify-content:space-between;">
+                                    <div>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;display:block;margin-bottom:0.2rem;">Enrollment Date</span>
+                                        <strong style="font-size:0.875rem;">August 1, 2026</strong>
+                                    </div>
+                                    <div>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;display:block;margin-bottom:0.2rem;">Target Graduation</span>
+                                        <strong style="font-size:0.875rem;">November 7, 2026</strong>
+                                    </div>
+                                </div>
+                                <div>
+                                </div>
+                            </div>
+                            <div style="margin-top:1.15rem;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+                                <img src="assets/images/dashboard-student-cohort.jpg" alt="Cohort 2026-A4 Class A CDL Student Driver" style="width:100%;height:260px;object-fit:cover;object-position:center;display:block;">
+                                <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top, rgba(15, 12, 10, 0.95) 0%, rgba(15, 12, 10, 0.75) 60%, transparent 100%);padding:0.75rem 1rem;display:flex;justify-content:space-between;align-items:center;">
+                                    <span class="dash-status active" style="font-size:0.75rem;font-weight:700;background:#10b981;border:none;color:#FFFFFF;box-shadow:0 2px 6px rgba(16,185,129,0.4);padding:0.25rem 0.65rem;">On Track</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-grid-2">
+                    <!-- DOT Compliance & License Vault -->
+                    <div class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h3>DOT Compliance & License Vault</h3>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-upload"></i> Upload</button>
+                        </div>
+                        <div class="dash-panel-body">
+                            <div style="display:flex;flex-direction:column;gap:0.85rem;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-input);padding:0.75rem 1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                    <div>
+                                        <strong style="display:block;font-size:0.875rem;">Commercial Learner Permit (CLP)</strong>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);">TN #084920412 &bull; Exp: Feb 2027</span>
+                                    </div>
+                                    <span class="dash-status active" style="font-size:0.7rem;">Verified</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-input);padding:0.75rem 1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                    <div>
+                                        <strong style="display:block;font-size:0.875rem;">DOT Medical Certificate (Form MCSA-5876)</strong>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);">Dr. J. Henderson, MD &bull; Exp: Aug 2028</span>
+                                    </div>
+                                    <span class="dash-status active" style="font-size:0.7rem;">Active</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-input);padding:0.75rem 1rem;border-radius:var(--radius);border:1px solid var(--border);">
+                                    <div>
+                                        <strong style="display:block;font-size:0.875rem;">State Driver's License</strong>
+                                        <span style="font-size:0.75rem;color:var(--text-muted);">Class D Operator License</span>
+                                    </div>
+                                    <span class="dash-status active" style="font-size:0.7rem;">Verified</span>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notification & Security Preferences -->
+                    <div class="dash-panel">
+                        <div class="dash-panel-header">
+                            <h3>Alerts & Account Security</h3>
+                        </div>
+                        <div class="dash-panel-body">
+                            <div style="display:flex;flex-direction:column;gap:1.25rem;">
+                                <div>
+                                    <strong style="display:block;font-size:0.8125rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:0.6rem;">Automated Notifications</strong>
+                                    <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.875rem;">
+                                        <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;">
+                                            <input type="checkbox" checked style="accent-width:16px;height:16px;">
+                                            <span>SMS session reminders 1 hour before dispatch</span>
+                                        </label>
+                                        <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;">
+                                            <input type="checkbox" checked style="accent-width:16px;height:16px;">
+                                            <span>Email test score critiques &amp; instructor sign-offs</span>
+                                        </label>
+                                        <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;">
+                                            <input type="checkbox" checked style="accent-width:16px;height:16px;">
+                                            <span>Carrier job placement &amp; pre-hire interview alerts</span>
+                                        </label>
+                                        <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;">
+                                            <input type="checkbox" checked style="accent-width:16px;height:16px;">
+                                            <span>Tuition installment reminders &amp; receipt confirmations</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div style="border-top:1px solid var(--border);padding-top:1rem;">
+                                    <strong style="display:block;font-size:0.8125rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:0.6rem;">Password &amp; Two-Factor Security</strong>
+                                    <form onsubmit="event.preventDefault(); alert('Password updated successfully!');" style="display:flex;flex-direction:column;gap:0.75rem;">
+                                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                                            <div class="password-wrapper">
+                                                <input type="password" id="dash-new-password" class="form-input" placeholder="New Password" style="padding:0.55rem 2.25rem 0.55rem 0.75rem;font-size:0.8125rem;">
+                                                <button type="button" class="password-toggle" onclick="togglePasswordVisibility('dash-new-password', this)" aria-label="Toggle password visibility">
+                                                    <span class="pw-icon"><i class="fas fa-eye"></i></span>
+                                                </button>
+                                            </div>
+                                            <div class="password-wrapper">
+                                                <input type="password" id="dash-confirm-password" class="form-input" placeholder="Confirm Password" style="padding:0.55rem 2.25rem 0.55rem 0.75rem;font-size:0.8125rem;">
+                                                <button type="button" class="password-toggle" onclick="togglePasswordVisibility('dash-confirm-password', this)" aria-label="Toggle password visibility">
+                                                    <span class="pw-icon"><i class="fas fa-eye"></i></span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                                            <span style="font-size:0.75rem;font-weight:600;"><i class="fas fa-shield-halved"></i> 2FA Active (SMS: ***-4567)</span>
+                                            <button type="submit" class="btn btn-secondary btn-sm">Update Password</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /dash-content -->
+    </div><!-- /dash-main -->
+</div><!-- /dash-layout -->
+
+<script src="components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.dash-nav-item[data-tab]');
+    const tabs = document.querySelectorAll('.dash-tab');
+    const titleEl = document.getElementById('dashHeaderTitle');
+
+    const titleMap = {
+        overview: 'Overview',
+        training: 'Training Hours',
+        schedule: 'Schedule & Tests',
+        materials: 'Course Materials',
+        payments: 'Payments',
+        settings: 'Settings'
+    };
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-tab');
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            tabs.forEach(t => t.classList.remove('active'));
+            const targetTab = document.getElementById('tab-' + tab);
+            if (targetTab) targetTab.classList.add('active');
+            if (titleEl) titleEl.innerHTML = '<span class="dash-title-prefix">Dashboard </span>' + (titleMap[tab] || tab);
+
+            // Close mobile sidebar
+            const sidebar = document.getElementById('dashSidebar');
+            const overlay = document.getElementById('dashSidebarOverlay');
+            if (sidebar) sidebar.classList.remove('open');
+            if (overlay) overlay.classList.remove('open');
+
+            // Reset scroll to top when switching tabs
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            if (document.documentElement) document.documentElement.scrollTop = 0;
+            if (document.body) document.body.scrollTop = 0;
+            const dashContent = document.querySelector('.dash-content');
+            if (dashContent) dashContent.scrollTop = 0;
+            const dashMain = document.querySelector('.dash-main');
+            if (dashMain) dashMain.scrollTop = 0;
+        });
+    });
+
+    // Check URL hash on load (e.g. #materials, #training, #settings)
+    const initialHash = window.location.hash.replace('#', '');
+    if (initialHash && document.querySelector('.dash-nav-item[data-tab="' + initialHash + '"]')) {
+        document.querySelector('.dash-nav-item[data-tab="' + initialHash + '"]').click();
+    }
+
+    // Mobile sidebar toggle
+    const mobileToggle = document.getElementById('dashMobileToggle');
+    const sidebar = document.getElementById('dashSidebar');
+    const overlay = document.getElementById('dashSidebarOverlay');
+
+    if (mobileToggle) {
+        mobileToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('open');
+        });
+    }
+    if (overlay) {
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('open');
+        });
+    }
+
+    // Notification toggle
+    const notifBtn = document.getElementById('notifBtn');
+    const notifDropdown = document.getElementById('notifDropdown');
+    if (notifBtn && notifDropdown) {
+        notifBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            notifDropdown.classList.toggle('open');
+        });
+        document.addEventListener('click', () => {
+            notifDropdown.classList.remove('open');
+        });
+    }
+
+    // Init theme icons
+    const isDark = document.documentElement.classList.contains('dark');
+    const darkBtn = document.getElementById('darkToggleNav');
+    if (darkBtn) {
+        darkBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    }
+
+    // RTL indicator
+    const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+    document.querySelectorAll('.dir-indicator').forEach(el => {
+        el.textContent = isRTL ? 'RTL' : 'LTR';
+    });
+});
+
+// Override toggleTheme for dashboard
+const origToggleTheme = window.toggleTheme;
+window.toggleTheme = function() {
+    origToggleTheme();
+    const isDark = document.documentElement.classList.contains('dark');
+    const darkBtn = document.getElementById('darkToggleNav');
+    if (darkBtn) darkBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+};
+
+const origToggleDir = window.toggleDir;
+window.toggleDir = function() {
+    origToggleDir();
+    const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+    document.querySelectorAll('.dir-indicator').forEach(el => {
+        el.textContent = isRTL ? 'RTL' : 'LTR';
+    });
+};
+</script>
+
+<!-- Logout Confirmation Modal -->
+<div class="dash-modal-backdrop" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle" aria-hidden="true">
+    <div class="dash-modal-card">
+        <div class="dash-modal-icon-wrap">
+            <div class="dash-modal-icon">
+                <i class="fas fa-right-from-bracket"></i>
+            </div>
+        </div>
+        <h3 id="logoutModalTitle">Confirm Logout</h3>
+        <p>Are you sure you want to log out of your student portal? Any unsaved progress will be saved automatically.</p>
+        <div class="dash-modal-actions">
+            <button type="button" class="btn btn-secondary" onclick="closeLogoutModal()" id="cancelLogoutBtn">
+                <i class="fas fa-xmark"></i> Cancel
+            </button>
+            <button type="button" class="btn btn-danger" onclick="confirmLogout()" id="confirmLogoutBtn">
+                <i class="fas fa-right-from-bracket"></i> Yes, Log Out
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Logout Modal Logic
+function openLogoutModal() {
+    const modal = document.getElementById('logoutModal');
+    if (modal) {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        setTimeout(() => {
+            const cancelBtn = document.getElementById('cancelLogoutBtn');
+            if (cancelBtn) cancelBtn.focus();
+        }, 50);
+    }
+}
+
+function closeLogoutModal() {
+    const modal = document.getElementById('logoutModal');
+    if (modal) {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+    }
+}
+
+function confirmLogout() {
+    window.location.href = 'login.html';
+}
+
+// Close on backdrop click
+document.addEventListener('click', function(e) {
+    const modal = document.getElementById('logoutModal');
+    if (modal && modal.classList.contains('open') && e.target === modal) {
+        closeLogoutModal();
+    }
+});
+
+// Close on Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        const modal = document.getElementById('logoutModal');
+        if (modal && modal.classList.contains('open')) {
+            closeLogoutModal();
+        }
+    }
+});
+</script>
+</body>
+</html>
